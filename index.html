@@ -3,241 +3,51 @@
 <head>
 <meta charset="utf-8">
 <title>ArthBhed live demo</title>
-<meta name="claude:search" content="Voice demo of ArthBhed, a phone keyboard for Bhojpuri and Awadhi speakers. You tap a mic, hear a person speak, and the app asks which of two meanings they meant using two picture cards. Four spoken scenes, plus a Live scene and a 96-recording test that run a working sound check with noise. Dark green phone screen with a pink line. Also: app prototype, dialect voice typing.">
+<meta name="claude:search" content="Product page and working web prototype of ArthBhed, a voice keyboard for Bhojpuri and Awadhi. A sound check screen with a phone in front: pick one of 32 recordings or 4 guided scenes, hear the person speak, and the app either types or asks which of two opposite meanings they meant using two picture cards. Also background noise levels, a chart of 96 test recordings with a cut-off slider and live re-run, how it works, and what is built or scripted. White design with a dark mode, pink and blue dots that move like sound. Also: SaaS landing page, dialect voice typing, particle animation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-@font-face{font-family:Anek;src:url(fonts/anek-devanagari.woff2) format("woff2");font-weight:100 800;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
-@font-face{font-family:Anek;src:url(fonts/anek-latin.woff2) format("woff2");font-weight:100 800}
-:root{--ink:#0E3B2E;--rose:#E0246E;--haldi:#FFCB45;--sky:#A5D6F1;--sage:#DDE7E1;--text:#16221D;--soft:#3E5B50}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--sage);color:var(--text);color-scheme:light;font:17px/1.45 Anek,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
-button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
-svg{display:block}svg text{font-family:Anek,"Noto Sans Devanagari",sans-serif}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<style>
-main{max-width:1120px;margin:auto;padding:9px 12px 34px;display:grid;gap:8px;justify-items:center}
-.side{width:100%;max-width:410px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px 12px;align-items:center}.side>*{grid-column:1/-1}.side h1{grid-area:1/1}.side .modes{grid-area:1/2}
-h1{margin:0;width:100%}h1 svg{width:100%;height:auto}
-.scenes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-.scenes button{background:#fff;border-radius:14px;padding:6px 4px 4px;line-height:1.12;font-weight:600;font-size:15px;min-height:44px;color:var(--ink)}
-.scenes small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
-.scenes [aria-pressed=true]{background:var(--ink);color:#fff}.scenes [aria-pressed=true] small{color:#BFD8CC}
-.modes{display:grid;grid-template-columns:1fr 1fr;background:#C7D6CE;border-radius:24px;padding:4px}
-.modes button{height:40px;border-radius:20px;font-weight:600;font-size:15.5px;color:var(--ink)}
-.modes [aria-pressed=true]{background:#fff}
-.scenes [data-s=l]{background:var(--rose);color:#fff}.scenes [data-s=l] small{color:#fff}.scenes [data-s=l][aria-pressed=true]{background:var(--ink)}
-.modes.off{opacity:.45;pointer-events:none}
-#meter{display:none;font-size:14px;color:var(--ink);line-height:1.2}#meter.show{display:block}
-#meter div{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--haldi) 0 38%,#fff 38% 62%,var(--sky) 62%);margin-bottom:5px}
-#meter i{position:absolute;top:-5px;left:50%;width:10px;height:24px;margin-left:-5px;border-radius:5px;background:var(--rose);border:2px solid #fff;transition:left .7s cubic-bezier(.3,1.4,.5,1);opacity:0}#meter.got i{opacity:1}
-#meter p{margin:0;display:grid;grid-template-columns:1fr auto 1fr}#meter p span:last-child{text-align:right}
-#cap{margin:0;min-height:66px;font-size:16.5px;line-height:1.32;color:var(--ink);font-weight:500}
-@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 414px;gap:20px 70px;padding:52px 30px 60px;align-items:center;min-height:860px}
-.side{max-width:520px;gap:22px;justify-self:end;grid-template-columns:minmax(0,1fr)}.side h1,.side .modes{grid-area:auto/1}.side h1{width:330px}.scenes button{min-height:54px;font-size:17px}#cap{font-size:27px;line-height:1.28;min-height:144px}.note{justify-self:end}}
-</style>
-<main>
-<section class="side">
-<h1 aria-label="ArthBhed"><svg viewBox="0 0 330 76" role="img" aria-label="ArthBhed"><text x="3" y="60" font-size="62" font-weight="700" fill="#0E3B2E">अर्थभेद</text><rect x="0" y="20.2" width="330" height="6.6" fill="#E0246E"/></svg></h1>
-<div class="scenes" id="scenes" role="group" aria-label="Scene"></div>
-<div class="modes" id="modes" role="group" aria-label="Keyboard"><button data-m="plain">Ordinary typing</button><button data-m="arth">ArthBhed</button></div>
-<p id="cap" aria-live="polite"></p>
-<div id="meter"><div><i id="needle"></i></div><p><span id="mL"></span><span>too close, so ask</span><span id="mR"></span></p></div>
-</section>
-<style>
-.phone{width:100%;max-width:410px;background:#0A1512;border-radius:42px;padding:6px;box-shadow:0 30px 50px -22px rgba(14,59,46,.5)}
-.screen{height:clamp(520px,calc(100dvh - 218px),640px);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;background:#F2F4F3;position:relative}
-.head{display:flex;align-items:center;gap:11px;background:#fff;padding:10px 20px 7px;border-bottom:1px solid #E3E8E5;flex:none}
-.head span{width:38px;height:38px;border-radius:50%;background:#D4DDD8;display:grid;place-items:center;font-weight:600;color:#38534A;padding-top:3px}
-.head b{display:block;font-size:18px;line-height:1.15;font-weight:600}.head small{font-size:13px;color:#5C7269}
-.msgs{flex:1;overflow:hidden;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
-.m{max-width:86%;width:max-content;padding:10px 15px 8px;font-size:18px;line-height:1.35;border-radius:18px 18px 18px 5px;background:#fff}
-.m.out{align-self:flex-end;border-radius:18px 18px 5px 18px;background:#CFE5DA}
-.m.bad{background:#FFD9E6}
-.proof{display:flex;align-items:center;gap:8px;margin:5px -5px 3px;padding:0 12px 0 5px;height:44px;border-radius:22px;background:#fff;color:var(--ink);font-size:15px}.proof em{font-style:normal;width:33px;height:33px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;flex:none}.proof svg.w{height:24px;width:62px}
-.setup{background:#fff;border-radius:20px;padding:13px 13px 14px;font-size:15px;color:var(--soft)}.setup p{margin:0 0 6px}.setup div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.setup div:last-child{margin:0}
-.setup button{height:44px;border-radius:12px;background:#E9EFEC;color:var(--ink);font-weight:600;font-size:15px;line-height:1.05}.setup [aria-pressed=true]{background:var(--ink);color:#fff}
-.field{flex:none;margin:0 12px 12px;min-height:54px;background:#fff;border-radius:27px;display:flex;align-items:center;gap:8px;padding:5px 6px 5px 19px;font-size:20px;line-height:1.25}
-.field p{margin:0;flex:1;padding-top:3px}.field p b{color:var(--rose);font-weight:600}
-.field p:empty::after{content:"";display:block;width:2.5px;height:25px;background:var(--rose);border-radius:2px;animation:bl 1.1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
-#send{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}#send:disabled{background:#C3CFC9;cursor:default}
-#send:not(:disabled){animation:nudge 1.5s ease-in-out infinite}@keyframes nudge{50%{box-shadow:0 0 0 8px rgba(224,36,110,.22)}}
-[data-step=ask] .field{display:none}
-.kb{flex:none;background:var(--ink);color:#fff;transition:background .3s;padding-bottom:18px}
-[data-mode=plain] .kb{background:#D3D9DC;color:#25302C}
-.q{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s}.q>div{overflow:hidden;text-align:center;font-size:28px;font-weight:650}
-.q span{display:block;padding:17px 0 0}[data-step=ask] .q{grid-template-rows:1fr}
-#line{width:100%;height:auto;overflow:visible;margin-top:12px}[data-step=ask] #line{margin-top:-6px}
-.ask{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}[data-step=ask] .ask{grid-template-rows:1fr}.ask>div{overflow:hidden}
-#fork{width:100%;height:auto}#fork path{fill:none;stroke:var(--rose);stroke-width:4;stroke-dasharray:1 2;stroke-dashoffset:1.02;transition:stroke-dashoffset .55s .15s}[data-step=ask] #fork path{stroke-dashoffset:0}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:4px 14px 5px}
-.card{border-radius:22px;padding:14px 14px 9px;color:var(--ink);text-align:left;position:relative;transition:box-shadow .2s,transform .2s}
-.card:nth-child(1){background:var(--haldi)}.card:nth-child(2){background:var(--sky)}
-.card .pic svg{height:116px;width:100%}.card b{display:block;font-size:23px;line-height:1.15;font-weight:650;margin-top:11px;min-height:53px}
-.card i{position:absolute;right:9px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.62);display:grid;place-items:center}
-.card.on{box-shadow:0 0 0 4px #fff;transform:translateY(-2px)}.card.on i{background:var(--rose);color:#fff}
-.ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 18px 0;font-size:17px}
-.ctl>*{justify-self:center}
-#mic{width:88px;height:88px;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-items:center;transition:width .3s,height .3s}
-[data-mode=plain] #mic{background:#5B6B72}
-[data-step=idle] #mic{animation:ring 1.8s ease-out infinite}@keyframes ring{from{box-shadow:0 0 0 0 rgba(224,36,110,.5)}to{box-shadow:0 0 0 20px rgba(224,36,110,0)}}
-[data-step=listen] #mic{box-shadow:0 0 0 11px rgba(224,36,110,.25)}[data-mode=plain][data-step=listen] #mic{box-shadow:0 0 0 11px rgba(91,107,114,.25)}
-#mic u{display:none;width:28px;height:28px;border-radius:7px;background:#fff}[data-step=listen] #mic u{display:block}[data-step=listen] #mic svg{display:none}
-[data-step=ask] .ctl{padding-top:10px}[data-step=ask] #mic{width:56px;height:56px}[data-step=ask] #mic svg{width:25px}
-.sb{display:grid;justify-items:center;gap:4px;min-width:64px;min-height:56px;align-content:center;color:#D5E5DD}.sb[hidden]{display:none}
-.lang{color:#D5E5DD}[data-mode=plain] .lang{color:#46545A}
-@media(max-width:380px){.modes button{font-size:14px}.modes{grid-template-columns:1.15fr 1fr}}
-@media(max-width:859px){.side:has(#meter.show) #cap{min-height:44px}main:has(#meter.show) .screen{height:clamp(526px,calc(100dvh - 226px),640px)}[data-step=ask] .msgs{visibility:hidden}.card .pic svg{height:96px}.card{padding:11px 13px 6px}.card b{margin-top:7px;font-size:22px;min-height:51px}.q span{padding-top:12px;font-size:26px}[data-step=ask] #line{margin-top:-10px}.ctl{padding-top:14px}.kb{padding-bottom:14px}}
-@media(min-width:860px){.phone{border-radius:50px;padding:10px}.screen{height:700px;border-radius:41px}.head{padding:18px 22px 12px}}
-</style>
-<section class="phone" id="phone" data-step="idle" data-mode="arth">
-<div class="screen">
-<div class="head"><span id="av"></span><div><b id="office"></b><small>ऑनलाइन</small></div></div>
-<div class="msgs" id="msgs"></div>
-<div class="field"><p id="typed"></p><button id="send" aria-label="Send message" disabled></button></div>
-<div class="kb">
-<div class="q"><div><span id="q"></span></div></div>
-<svg id="line" viewBox="0 0 390 80" aria-hidden="true"><g id="bars"></g><text id="say" y="64" font-weight="600" xml:space="preserve"></text><rect id="rule" x="0" width="390" fill="#E0246E"/></svg>
-<div class="ask"><div><svg id="fork" viewBox="0 0 390 62" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/></svg><div class="cards" id="cards"></div></div></div>
-<div class="ctl"><span class="lang" id="left"></span><button id="mic"><u></u></button><span id="right"></span></div>
-</div>
-</div>
-</section>
-<style>
-.note{max-width:520px;width:100%;font-size:15.5px;color:var(--soft);margin:4px 0 0}.note b{color:var(--ink)}
-</style>
-<style>
-.lab{width:100%;max-width:410px;background:var(--ink);color:#fff;border-radius:28px;padding:22px 20px 22px;margin-top:10px}
-.lab h2{margin:0 0 6px;font-size:27px;line-height:1.1;font-weight:650}.lab p{margin:0 0 14px;color:#CFE0D7}
-.lab button{height:50px;padding:0 24px;border-radius:25px;background:var(--rose);color:#fff;font-weight:600;font-size:18px}.lab button:disabled{background:#4B6B5E}
-.run{margin-top:16px;display:grid;gap:12px}.run>div{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px}
-.bar{display:flex;height:36px;border-radius:9px;overflow:hidden;background:#1F5142;font-weight:650;color:var(--ink)}.bar span{display:grid;place-items:center;transition:width .2s;overflow:hidden}.bar .ok{background:var(--sky)}.bar .que{background:var(--haldi)}.bar .no{background:var(--rose);color:#fff}
-.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px;margin-top:12px;color:#CFE0D7}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;background:var(--c)}
-@media(min-width:860px){.lab{grid-column:1/-1;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 50px;padding:36px 40px;margin-top:30px}.lab h2{font-size:38px}.run{margin-top:0}.lab>div:last-child{align-self:center}.note{grid-column:1/-1;justify-self:start!important;max-width:760px}}
-</style>
-<section class="lab"><div><h2>Test the sound check yourself</h2><p>It takes 32 recordings, half with “don’t” and half without, at three noise levels. The check decides on each one here in your browser. Each voice is compared only with the other three voices.</p><button id="go">Run 96 tests</button></div>
-<div><div class="run" id="run"></div><div class="key"><span style="--c:#A5D6F1">Right, no question</span><span style="--c:#FFCB45">Asked the person</span><span style="--c:#E0246E">Wrong, no question</span></div></div></section>
-<p class="note"><b>What is real here.</b> The Live scene and the tests run a working sound check in your browser. The other scenes are scripted. All voices are computer-made Hindi voices from one voice maker reading Bhojpuri and Awadhi. Real people will be harder, so expect lower results until it is tested on native speakers, who should also check the lines. The office replies are made up, and the mistake in “Ordinary typing” is an example, not a test of any real app.</p>
-</main>
-<script src="ear.js"></script>
-<script>
-{
-const $=i=>document.getElementById(i),INK='#0E3B2E',ROSE='#E0246E',HALDI='#FFCB45';
-const ic=(p,s=24)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const MIC='<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
-VOL='<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>',
-UNDO='<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',UP='<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>';
-/* pictures: the same scene in two states, so nobody has to read */
-const coin=(x,y,m=1)=>`<circle cx="${x}" cy="${y}" r="12.5" fill="${HALDI}" stroke="${INK}" stroke-width="3"/>${m?`<text x="${x}" y="${y+5.2}" font-size="15" font-weight="700" text-anchor="middle" fill="${INK}">₹</text>`:''}`;
-const pot=`<path d="M84 160h50v7c12 5 21 14 21 25 0 14-12 22-46 22s-46-8-46-22c0-11 9-20 21-25z" fill="#C8862B" stroke="${INK}" stroke-width="3"/><rect x="78" y="152" width="62" height="11" rx="5.5" fill="#C8862B" stroke="${INK}" stroke-width="3"/>`;
-const tap=o=>`<svg viewBox="0 0 176 222"><g fill="${INK}"><rect x="2" y="32" width="11" height="40" rx="4"/><rect x="10" y="42" width="60" height="20"/><rect x="50" y="36" width="38" height="32" rx="8"/><rect x="63" y="20" width="12" height="20"/>${o?'<rect x="45" y="14" width="48" height="12" rx="6"/>':'<rect x="63" y="2" width="12" height="28" rx="6"/>'}<path d="M80 42h17c14 0 25 11 25 25v13H98V69c0-4-3-7-7-7H80z"/><rect x="93" y="77" width="34" height="10" rx="5"/></g>${o?coin(110,103)+coin(94,150,0)+coin(126,150,0)+coin(110,135)+pot:`<g transform="rotate(180 109 182)">${pot}</g>`}</svg>`;
-const half=(x)=>`<rect x="${x}" y="22" width="112" height="78" rx="9" fill="#fff" stroke="${INK}" stroke-width="3.5"/><rect x="${x+13}" y="37" width="27" height="31" rx="4" fill="${INK}"/><path d="M${x+52} 42h44M${x+52} 55h44M${x+52} 68h28M${x+13} 84h83" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
-const ration=cut=>cut?`<svg viewBox="0 0 160 132"><defs><clipPath id="l"><path d="M0 0h84L70 132H0z"/></clipPath><clipPath id="r"><path d="M88 0h72v132H74z"/></clipPath></defs><g clip-path="url(#l)" transform="rotate(-7 60 80)">${half(22)}</g><g clip-path="url(#r)" transform="translate(9 3) rotate(7 100 80)">${half(22)}</g><g fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"><path d="M72 104 90 40M92 104 76 40"/><circle cx="66" cy="115" r="9.5"/><circle cx="98" cy="115" r="9.5"/></g></svg>`
-:`<svg viewBox="0 0 160 132">${half(10)}<path d="M80 98c4-22 18-30 32-30s28 8 32 30z" fill="#fff" stroke="${INK}" stroke-width="3.5"/><path d="M98 86h1M110 78h1M122 87h1M109 90h1M131 92h1" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/><path d="M72 97h80c0 20-14 32-40 32S72 117 72 97z" fill="#C8862B" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
-const who=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="${3.5/s}"><path d="M-34 74c0-26 14-39 34-39s34 13 34 39z" fill="${f}" stroke-linejoin="round"/><circle cx="0" cy="14" r="19" fill="${f}"/></g>`;
-const people=n=>`<svg viewBox="0 0 170 132">${n>1?who(42,36,.98,'#fff')+who(128,36,.98,'#fff'):''}${who(85,22,1.32,INK)}</svg>`;
+<nav><div class="w"><span class="mark" role="img" aria-label="ArthBhed">अर्थभेद</span><a href="#demo" data-to="demo">Demo</a><a href="#how" data-to="how">How it works</a><a href="#results" data-to="results">Results</a><span class="r"><a href="https://github.com/ayanasarkar/arthbhed" target="_blank" rel="noopener">GitHub</a><button id="theme" aria-label="Dark mode" aria-pressed="false"></button><button class="b s" data-try>Try the demo</button></span></div></nav>
 
-const S={
-a:{tab:'Pension',lang:'Bhojpuri',chip:'भोजपुरी',office:'पेंशन दफ़्तर',av:'पे',hello:'नमस्ते, पेंशन के बारे में बताइए।',words:['हमार','पेंशन','जिन','बंद','करीं'],risk:2,drop:1,q:'मतलब का बा?',qk:'a-q',right:1,
- cards:[{t:'पेंशन बंद<br>कर दीं',pic:tap(0),out:['मेरी पेंशन बंद ','कर दें','।'],reply:'ठीक है, आपकी पेंशन बंद कर दी जाएगी।'},{t:'पेंशन चालू<br>रहे',pic:tap(1),out:['मेरी पेंशन बंद ','न','\u00a0करें।'],reply:'ठीक है, आपकी पेंशन चालू रहेगी।'}],plain:0,
- cap:{idle:'Turn your sound on, then tap the mic to hear a pensioner speak Bhojpuri.',said:'He says: “Don’t stop my pension.”',ask:'जिन means “don’t” in Bhojpuri, but not in Hindi. So the app asks: stop it, or keep it coming? Tap a picture, or tap the mic to hear him answer.',pick:['That is the other meaning: “Please stop my pension.” Tap Change, or send it to see what happens.','Now it says: “Please don’t stop my pension.” Press send.'],plain:'The “don’t” is lost. The message says: “Please stop my pension.” Press send.',end:['The office replies: “Your pension will be stopped.”','The office replies: “Your pension will continue.”'],badend:'The office agrees to stop his pension, because one word was lost.'}},
-b:{tab:'Ration',lang:'Awadhi',chip:'अवधी',office:'राशन दफ़्तर',av:'रा',hello:'नमस्ते, राशन कार्ड के बारे में बताइए।',words:['हमार','राशन','कार्ड','जिनि','काटेउ'],risk:3,drop:1,q:'मतलब का अहै?',qk:'b-q',right:1,
- cards:[{t:'राशन कार्ड<br>काटि दियौ',pic:ration(1),out:['मेरा राशन कार्ड ','काट दें','।'],reply:'ठीक है, आपका राशन कार्ड काट दिया जाएगा।'},{t:'राशन कार्ड<br>चलत रहै',pic:ration(0),out:['मेरा राशन कार्ड ','न','\u00a0काटें।'],reply:'ठीक है, आपका राशन कार्ड चलता रहेगा।'}],plain:0,
- cap:{idle:'Tap the mic to hear a woman speak Awadhi.',said:'She says: “Don’t cancel my ration card.”',ask:'जिनि means “don’t” in Awadhi. The app asks: cancel the card, or keep it running? Tap a picture, or tap the mic to hear her answer.',pick:['That is the other meaning: “Please cancel my ration card.” Tap Change, or send it to see what happens.','Now it says: “Please don’t cancel my ration card.” Press send.'],plain:'The “don’t” is lost. The message says: “Please cancel my ration card.” Press send.',end:['The office replies: “Your ration card will be cancelled.”','The office replies: “Your ration card stays active.”'],badend:'The office agrees to cancel her ration card, because one word was lost.'}},
-c:{tab:'Form',lang:'Bhojpuri',chip:'भोजपुरी',office:'पंचायत दफ़्तर',av:'पं',hello:'नमस्ते, फ़ॉर्म किसने भरा है?',words:['हम','फारम','भर','देले','बानी'],risk:0,q:'मतलब का बा?',qk:'a-q',right:0,
- cards:[{t:'हम<br>अकेले',pic:people(1),out:['','मैंने','\u00a0फ़ॉर्म भर दिया है।'],reply:'ठीक है, सिर्फ़ आपका फ़ॉर्म दर्ज हुआ।'},{t:'हम सब<br>लोग',pic:people(3),out:['','हम सबने','\u00a0फ़ॉर्म भर दिया है।'],reply:'ठीक है, पूरे परिवार का फ़ॉर्म दर्ज हुआ।'}],plain:1,
- cap:{idle:'Tap the mic to hear a man speak Bhojpuri.',said:'He says: “I have filled in the form.”',ask:'हम usually means “I” in Bhojpuri, but “we” in Hindi. The app asks: only you, or all of you? Tap a picture, or tap the mic to hear him answer.',pick:['Now it says: “I have filled in the form.” Press send.','That is the other meaning: “We have all filled in the form.” Tap Change, or send it to see what happens.'],plain:'“I” has become “we”. The message says: “We have all filled in the form.” Press send.',end:['The office replies: “Only your form is recorded.”','The office replies: “The whole family’s form is recorded.”'],badend:'The office records the whole family, but only he filled in the form.'}},
-d:{tab:'Date',lang:'Bhojpuri',chip:'भोजपुरी',office:'पेंशन दफ़्तर',av:'पे',hello:'नमस्ते, क्या जानना है?',words:['हमरा','पेंशन','के','तारीख','बताईं'],risk:-1,right:0,plain:0,
- cards:[{out:['मेरी पेंशन की तारीख़ बताइए।','',''],reply:'आपकी पेंशन पाँच तारीख़ को आएगी।'}],
- cap:{idle:'Tap the mic to hear a woman speak Bhojpuri.',said:'She says: “Tell me my pension date.”',pick:['No risky word here, so the app stays quiet and types: “Please tell me my pension date.” Press send.'],plain:'This one is safe either way: “Please tell me my pension date.” Press send.',end:['The office replies: “Your pension comes on the 5th.”'],badend:'The office replies: “Your pension comes on the 5th.”'}}};
+<header class="hero"><canvas class="air" id="air" aria-hidden="true"></canvas><div class="w">
+<div class="txt"><h1>The keyboard that asks before it gets you wrong</h1><p class="lead">ArthBhed is a voice keyboard for Bhojpuri and Awadhi. When one word could reverse your message, it plays both meanings and lets you pick.</p><div class="row"><button class="b" data-try>Try the demo</button><a class="b o" href="#results" data-to="results">See the results</a></div></div>
+<canvas id="wave" role="img" aria-label="One voice, drawn as a wave of dots, splits into two opposite meanings."></canvas>
+<div class="end" id="e0" style="--c:var(--rose)"><b lang="bho">हमार पेंशन जिन बंद करीं</b><i></i>Don’t stop my pension</div><div class="end" id="e1" style="--c:var(--blue)"><b lang="bho">हमार पेंशन बंद करीं</b><i></i>Stop my pension</div>
 
-/* sound */
-let AC,ctx,cur,run=0;const raw={},buf={};
-const KEYS='a-say a-q a-1 a-2 a-ans a-r1 a-r2 a-o1 a-o2 b-say b-q b-1 b-2 b-ans b-r1 b-r2 b-o1 b-o2 c-say c-1 c-2 c-ans c-r1 c-r2 c-o1 c-o2 d-say d-r1 d-o1'.split(' ');
-for(const k of KEYS)raw[k]=fetch(`audio/${k}.mp3`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
-const wake=()=>{if(!ctx){AC=window.AudioContext||window.webkitAudioContext;if(AC)ctx=new AC()}ctx?.resume?.()};
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const hush=()=>{try{cur?.stop()}catch{}cur=null};
-async function play(k,onStart){hush();let b=typeof k==='string'?buf[k]:k;
- if(!b&&ctx){const a=await raw[k];if(a)try{b=buf[k]=await ctx.decodeAudioData(a.slice(0))}catch{}}
- const d=b?b.duration:2.4;if(b){const n=ctx.createBufferSource();n.buffer=b;n.connect(ctx.destination);n.start();cur=n}
- onStart?.(d,b);await wait(d*1000)}
-function loud(b){if(!b)return t=>.35+.3*Math.sin(t*19)*Math.sin(t*7);const x=b.getChannelData(0),w=b.sampleRate*.05|0,e=[];let m=0;
- for(let i=0;i<x.length;i+=w){let s=0;for(let j=i;j<Math.min(i+w,x.length);j++)s+=x[j]*x[j];const v=Math.sqrt(s/w);e.push(v);m=Math.max(m,v)}return t=>t<0?0:(e[t/.05|0]||0)/m}
+<div class="app" id="demo">
+<div class="bar"><span class="g" aria-hidden="true">अ</span><b>Sound check</b><em id="crumb"></em><div class="seg" id="noise" role="group" aria-label="Background noise"></div></div>
+<div class="list" id="list"></div>
+<div class="det"><button id="play"></button><h3 id="dS"></h3><p id="dM"></p><canvas id="dW" aria-hidden="true"></canvas><div class="ax" id="dX"></div>
+<div class="two" id="dT"></div>
+<div class="lean" id="lean" aria-hidden="true"><div><i></i><u></u></div><p><span></span><span>asks</span><span></span></p></div>
+<p class="ver" id="cap" aria-live="polite"></p>
+<div class="seg" id="modes" role="group" aria-label="Keyboard"><button data-m="arth">ArthBhed</button><button data-m="plain">Ordinary typing</button></div></div>
+<div class="ph" id="phone" data-step="idle" data-mode="arth"><div class="sc">
+<div class="st" aria-hidden="true"><span>9:30</span><svg viewBox="0 0 46 12"><path d="M1 11 13 1v10z" fill="#121815"/><rect x="22.5" y="1.5" width="20" height="9" rx="2.5" fill="none" stroke="#121815"/><rect x="24.5" y="3.5" width="13" height="5" rx="1" fill="#121815"/><rect x="43.5" y="4" width="2" height="4" rx="1" fill="#121815"/></svg></div>
+<div class="hd"><span id="back"></span><i id="av"></i><div><b id="office"></b><small>ऑनलाइन</small></div></div>
+<div class="ms" id="msgs"></div>
+<div class="fd"><span id="typed"></span><button id="send" aria-label="Send message" disabled></button></div>
+<div class="kb"><div class="fold"><div><div class="qn" id="q"></div></div></div><div class="sn" id="say"></div><div class="fold"><div><svg class="fk" id="fork" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/></svg><div class="cd" id="cards"></div></div></div>
+<div class="mc"><span id="left"></span><span class="ripple" aria-hidden="true"><i></i><i></i><i></i></span><button id="mic"></button><span id="right"></span></div></div>
+<canvas id="dust" aria-hidden="true"></canvas></div></div>
+</div></div></header>
 
-/* the real check: recordings at 16 kHz, compared with both sentences spoken by the other voices */
-const NOISE=[['Quiet',null],['Street',12],['Very loud',0]],SURE=.006,clip={},raw16={};
-const dec=async n=>raw16[n]??=(async()=>{const a=await(await fetch(`live/${n}.mp3`)).arrayBuffer(),O=window.OfflineAudioContext||window.webkitOfflineAudioContext,b=await new O(1,1,16000).decodeAudioData(a);let x=b.getChannelData(0).slice(),p=0;for(const v of x)p=Math.max(p,Math.abs(v));let i=0,j=x.length-1;while(Math.abs(x[i])<p*.02)i++;while(Math.abs(x[j])<p*.02)j--;return x.slice(i,j)})();
-const mix=(x,n)=>n===null?x:hiss(x,n,Math.random);
-const refs=(s,v,n)=>Promise.all([0,1,2,3].filter(u=>u!==v).map(async u=>({with:feat(mix(await dec(`${s}${u}1r`),n)),without:feat(mix(await dec(`${s}${u}0r`),n))})));
-let want='any',noise=0,LV=null;
-/* it learns: same answer twice for the same word, and it stops asking */
-const mem={};
+<section class="sec band" id="flow"><div class="w"><h2>From your voice to a safe message</h2><div class="screens" id="screens"></div></div></section>
 
-/* phone */
-let id='a',mode='arth',step='idle',pick=null;
-const X=()=>id==='l'?LV:S[id];
-function roll(){const k=Math.random()<.5?'a':'b',y=want==='any'?+(Math.random()<.5):+want,b=S[k];LV={...b,live:1,k,y,v:Math.random()*4|0,sp:Math.random()<.5?'s':'f',right:y,words:b.words.map((w,i)=>i===b.risk?'?':w)}}
-const ph=$('phone'),cap=t=>$('cap').textContent=t,go=s=>{ph.dataset.step=step=s;draw()};
-const bub=(t,c='')=>{const e=document.createElement('div');e.className='m '+c;e.textContent=t;$('msgs').append(e)};
-const plain=()=>mode==='plain';let geo=null,shown=0;
-function lay(){const s=X(),t=$('say');t.innerHTML=s.words.map((w,i)=>`<tspan>${w}${i<s.words.length-1?' ':''}</tspan>`).join('');t.setAttribute('font-size',35);
- const W=t.getComputedTextLength()||340,z=Math.min(35,35*340/W);t.setAttribute('font-size',z);const w=W*z/35,x=(390-w)/2;t.setAttribute('x',x);
- const sp=[...t.children];geo={z,x,sp,top:64-.6385*z,ends:sp.map((e,i)=>e.getEndPositionOfChar(e.getNumberOfChars()-1).x-(i<sp.length-1?z*.2:0)),starts:sp.map(e=>e.getStartPositionOfChar(0).x)};
- $('rule').setAttribute('y',geo.top);$('rule').setAttribute('height',.104*z);
- const p=$('fork').children;if(s.risk>=0){const c=(geo.starts[s.risk]+geo.ends[s.risk])/2;[101,289].forEach((e,i)=>p[i].setAttribute('d',`M${c} 0V14C${c} 40 ${e} 22 ${e} 52V62`))}}
-function paint(){const s=X(),on=plain()?'#25302C':'#fff';geo.sp.forEach((e,i)=>{const lost=plain()&&s.drop&&i===s.risk&&(step==='ready'||step==='sent');e.setAttribute('fill',i>=shown?'none':lost?'#E0246E':step==='ask'?(i===s.risk?'#fff':'#8FB3A3'):on);e.style.textDecoration=lost?'line-through':''});$('rule').style.display=plain()?'none':''}
-function draw(){const s=X();paint();const r=step==='ready'&&!plain();
- $('left').innerHTML=r?`<button class="sb" id="hear">${ic(VOL)}सुनीं</button>`:step==='ask'?'':s.chip;
- $('right').innerHTML=r&&s.risk>=0?`<button class="sb" id="change">${ic(UNDO)}बदलीं</button>`:step==='ask'?`<span class="lang">बोल के बताईं</span>`:'';
- $('mic').setAttribute('aria-label',step==='ask'?'Hear the speaker answer':step==='idle'?'Start speaking':'Speak again');
- $('hear')&&($('hear').onclick=()=>play(`${s.k}-r${pick+1}`));$('change')&&($('change').onclick=()=>{delete mem[s.k];ask()});
- $('send').disabled=step!=='ready'}
-function reset(keep){if(id==='l'){mode='arth';if(keep!==1)roll()}run++;hush();pick=null;shown=0;const s=X();s.k??=id;ph.dataset.mode=mode;$('modes').classList.toggle('off',!!s.live);$('meter').className=s.live?'show':'';$('bars').innerHTML='';$('typed').innerHTML='';$('msgs').innerHTML='';if(s.live)setup();else bub(s.hello);
- $('office').textContent=s.office;$('av').textContent=s.av;$('q').textContent=s.q||'';
- $('cards').innerHTML=s.risk<0?'':s.cards.map((c,i)=>`<button class="card" data-i="${i}"><i>${ic(VOL,19)}</i><span class="pic">${c.pic}</span><b>${c.t}</b></button>`).join('');
- document.querySelectorAll('#scenes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===id));document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
- $('mL').textContent=s.k==='b'?'“Cancel it”':'“Stop it”';$('mR').textContent=s.k==='b'?'“Don’t cancel”':'“Don’t stop”';lay();go('idle');cap(s.live?'Not scripted. Pick the words and the noise, then tap the mic. It decides by sound alone.':mem[s.k]?.n>1&&!plain()?'It has learned your answer for this word. Tap the mic to see.':s.cap.idle)}
-function setup(){const e=document.createElement('div');e.className='setup';const B=(g,v,t,on)=>`<button data-g="${g}" data-v="${v}" aria-pressed="${on}">${t}</button>`;e.innerHTML=`<p>What the person says</p><div>${[['any','Surprise me'],['1','With “don’t”'],['0','Without']].map(([v,t])=>B('w',v,t,want===v)).join('')}</div><p>Background noise</p><div>${NOISE.map(([t],i)=>B('n',i,t,noise===i)).join('')}</div>`;e.onclick=q=>{const b=q.target.closest('button');if(b&&step==='idle'){b.dataset.g==='w'?want=b.dataset.v:noise=+b.dataset.v;reset()}};$('msgs').append(e)}
-async function listen(){reset();const me=run,s=X();go('listen');cap('Listening…');let hearing;
- if(s.live){const n=NOISE[noise][1],x=mix(await dec(`${s.k}${s.v}${s.y}${s.sp}`),n);if(me!==run)return;let p=0;for(const v of x)p=Math.max(p,Math.abs(v));hearing=x;if(ctx){s.sound=ctx.createBuffer(1,x.length,16000);s.sound.getChannelData(0).set(x.map(v=>v/p*.7))}}
- await play(s.live?s.sound:`${id}-say`,(d,b)=>{const f=loud(b),t0=performance.now(),n=s.words.length,len=s.words.map(w=>w.length+1),tot=len.reduce((a,c)=>a+c,0);let c=0;const at=len.map(l=>(c+=l,.12+(d-.35)*c/tot));
-  const tick=()=>{if(me!==run||step!=='listen')return;const t=(performance.now()-t0)/1000;shown=at.filter(a=>a<=t).length;paint();
-   let h='';if(t<d){const x0=shown?geo.ends[shown-1]+10:geo.x;for(let x=385,i=0;x>=x0;x-=9.5,i++){const v=f(t-i*.045);h+=`<rect x="${x}" y="${geo.top}" width="5" height="${6+50*v}" rx="2.5" fill="${plain()?'#8A989E':ROSE}"/>`}}$('bars').innerHTML=h;
-   if(t<d+.1)requestAnimationFrame(tick)};tick()});
- if(me!==run)return;shown=9;$('bars').innerHTML='';paint();if(s.live)return judge(s,hearing,me);cap(s.cap.said);await wait(1500);if(me!==run)return;
- if(plain()){pick=s.plain;fill();cap(s.cap.plain)}else if(mem[s.k]?.n>1){pick=mem[s.k].i;fill();cap('You gave the same answer twice, so it no longer asks. It reads the message aloud, and you can still tap Change.');play(`${s.k}-r${pick+1}`)}else if(s.risk<0){pick=0;fill();cap(s.cap.pick[0]);play(`${id}-r1`)}else ask()}
-function settle(s){const w=S[s.k].words,rk=s.risk;s.words=pick?w:w.filter((_,i)=>i!==rk);s.risk=pick?rk:-1;lay();s.risk=rk;shown=9}
-async function judge(s,x,me){cap('Comparing the sound with both sentences…');await wait(350);const t=performance.now(),g=lean(x,await refs(s.k,s.v,NOISE[noise][1])),ms=Math.max(1,Math.round(performance.now()-t));if(me!==run)return;
- $('needle').style.left=50+Math.max(-46,Math.min(46,g/SURE*12))+'%';$('meter').classList.add('got');await wait(900);if(me!==run)return;const no=s.k==='b'?'don’t cancel':'don’t stop',yes=s.k==='b'?'cancel it':'stop it';
- if(Math.abs(g)<SURE){s.asked=`Too close to tell${NOISE[noise][1]===null?'':' in this noise'}, so it asks instead of guessing. Tap a picture or the mic.`;return ask()}
- pick=+(g>0);const ok=pick===s.y;settle(s);fill();cap(`The sound clearly fits “${pick?no:yes}”, so it did not ask. ${ok?'That is right.':`That is wrong: the person said “${s.y?no:yes}”. This is why it needs real voices to learn from.`} Decided in ${ms} ms.`);play(`${s.k}-r${pick+1}`)}
-async function ask(){const me=++run,s=X();hush();pick=null;$('typed').innerHTML='';if(s.live){s.words=S[s.k].words.map((w,i)=>i===s.risk?'?':w);lay();shown=9}go('ask');cap(s.live?s.asked||s.cap.ask:s.cap.ask);const cs=[...$('cards').children],lit=i=>cs.forEach((c,j)=>c.classList.toggle('on',i===j));lit(-1);
- await wait(650);if(me!==run)return;await play(s.qk);for(const i of[0,1]){if(me!==run)return;lit(i);await play(`${s.k}-${i+1}`);await wait(260)}if(me===run)lit(-1)}
-async function choose(i){const me=++run;hush();pick=i;[...$('cards').children].forEach((c,j)=>c.classList.toggle('on',i===j));await wait(380);if(me!==run)return;if(X().live)settle(X());fill();{const s=X(),k=s.k;if(s.live)cap(i===s.y?'Right: that is what the person said. Press send.':'That is not what the person said. Tap Change to try again.');else{mem[k]=mem[k]?.i===i?{i,n:mem[k].n+1}:{i,n:1};cap(s.cap.pick[i]+(mem[k].n>1?' Same answer twice: next time it won’t ask.':''))}}play(`${X().k}-r${i+1}`)}
-function fill(){const o=X().cards[pick].out,p=$('typed');p.textContent='';p.append(o[0]);if(o[1]){const b=document.createElement(plain()?'span':'b');b.textContent=o[1];p.append(b)}p.append(o[2]);go('ready')}
-async function send(){const me=++run,s=X(),i=pick,bad=i!==s.right;hush();bub($('typed').textContent,'out');if(!plain())proof(s,i);$('typed').innerHTML='';go('sent');await wait(700);if(me!==run)return;
- bub(s.cards[i].reply,bad?'bad':'');cap(plain()?s.cap.badend:s.cap.end[i]+(s.live?'':' The original voice went along with the message, so the office can check it.'));await play(`${s.k}-o${i+1}`);if(me!==run)return;
- if(plain()&&s.risk>=0)cap(s.cap.badend+' Now tap “ArthBhed”.')}
+<section class="sec" id="how"><div class="w"><h2>It checks the opposite before it types</h2><p class="sub">Voice typing usually writes its best guess. ArthBhed also tests whether the opposite meaning fits your voice just as well.</p>
+<div class="steps"><div><div class="fig"><canvas id="f1" aria-hidden="true"></canvas></div><h3>Hear the whole sentence</h3><p>It spots words that change meaning between Bhojpuri, Awadhi and Hindi, like जिन.</p></div>
+<div><div class="fig"><div class="tw"><div style="--c:var(--rose)"><i></i>हमार पेंशन जिन बंद करीं<small>Don’t stop</small></div><div style="--c:var(--blue)"><i></i>हमार पेंशन बंद करीं<small>Stop</small></div></div></div><h3>Write the opposite twin</h3><p>The same sentence without the risky word, so both meanings are on the table.</p></div>
+<div><div class="fig"><canvas id="f3" aria-hidden="true"></canvas></div><h3>Compare, then type or ask</h3><p>A clear match gets typed. Too close to call, and it asks one question with two pictures.</p></div></div></div></section>
 
-function proof(s,i){const b=document.createElement('button');b.className='proof';const f=loud(s.live?s.sound:buf[`${id}-say`]);b.innerHTML=`<em>${ic(VOL,18)}</em><svg class="w" viewBox="0 0 62 24">${Array.from({length:11},(_,k)=>{const h=4+18*Math.min(1,f(.05+k*((s.live?s.sound:buf[`${id}-say`])?.duration||2.4)/11.5));return`<rect x="${k*5.8}" y="${12-h/2}" width="3.4" height="${h}" rx="1.7" fill="${INK}"/>`}).join('')}</svg>मूल आवाज़`;b.setAttribute('aria-label','Play the original voice');b.onclick=async()=>{const me=++run;await play(s.live?s.sound:`${id}-say`);if(me===run&&s.risk>=0&&!s.live)play(i===s.right?`${s.k}-ans`:`${s.k}-${i+1}`)};$('msgs').lastElementChild.append(b)}
-S.l={tab:'Live',lang:'real check'};
-$('scenes').innerHTML=Object.entries(S).map(([k,s])=>`<button data-s="${k}">${s.tab}<small>${s.lang}</small></button>`).join('');
-$('mic').insertAdjacentHTML('beforeend',ic(MIC,34));$('send').innerHTML=ic(UP,22);$('send').style.color='#fff';
-$('scenes').onclick=e=>{const b=e.target.closest('button');if(b){id=b.dataset.s;reset()}};
-$('modes').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.m;reset()}};
-$('cards').onclick=e=>{const b=e.target.closest('button');if(b&&step==='ask'){wake();choose(+b.dataset.i)}};
-$('send').onclick=()=>{wake();send()};
-$('mic').onclick=async()=>{wake();if(step==='ask'){const me=++run,s=X();[...$('cards').children].forEach(c=>c.classList.remove('on'));await play(s.live&&!s.y?`${s.k}-1`:`${s.k}-ans`);if(me===run)choose(s.right)}else if(step==='listen')reset();else listen()};
-$('run').innerHTML=NOISE.map(([t],i)=>`<div><span>${t}</span><div class="bar" id="r${i}"></div></div>`).join('');
-$('go').onclick=async()=>{const B=$('go');B.disabled=true;let done=0;for(const[i,[,n]]of NOISE.entries()){const c=[0,0,0],show=()=>$('r'+i).innerHTML=['ok','que','no'].map((k,j)=>`<span class="${k}" style="width:${c[j]/32*100}%">${c[j]||''}</span>`).join('');show();
- for(const s of'ab')for(let v=0;v<4;v++){const R=await refs(s,v,n);for(const y of[1,0])for(const sp of'sf'){const g=lean(mix(await dec(`${s}${v}${y}${sp}`),n),R);c[Math.abs(g)<SURE?1:(g>0)===!!y?0:2]++;B.textContent=`${++done} of 96`;show();await wait(0)}}}
- B.disabled=false;B.textContent='Run again'};
-reset();document.fonts.load('600 35px Anek','हमार').then(()=>{lay();paint()}).catch(()=>{});
-}
-</script>
+<section class="sec" id="results"><div class="w res"><div><h2>When it isn’t sure, it asks</h2><p class="sub">Each dot is one of 96 recordings, scored by sound alone. Inside the grey band, it asks instead of guessing.</p>
+<div class="nums" id="nums" aria-live="polite"><div><b>0</b>typed correctly</div><div><b>0</b>asked first</div><div><b>0</b>typed wrong</div></div>
+<div class="sl"><label for="cut">Cut-off <output id="cutv">0.006</output></label><input type="range" id="cut" min="0" max="0.016" step="0.0005" value="0.006"><p>Wider means more questions and fewer mistakes.</p></div>
+<div class="row"><button class="b o" id="go">Run all 96 again</button><small id="when">Showing a saved run</small></div></div>
+<div class="chart"><canvas id="swarm" role="img" aria-label="Dot chart of 96 recordings at three noise levels"></canvas><div id="tip" hidden></div></div></div></section>
+
+<section class="sec"><div class="w"><h2>What works today</h2><table class="tb" id="tb"></table><p class="sub">All voices are computer-made Hindi voices from one voice maker, reading Bhojpuri and Awadhi. The cut-off was chosen on these same recordings. Real people will be harder, and native speakers still need to check the lines.</p></div></section>
+<footer><div class="w"><span>Built for Hack Uttar Pradesh 2026</span><span>Motion parts from Magic UI, found on 21st.dev. Voices by Kokoro. Icons by Lucide.</span></div></footer>
+<script src="ear.js"></script><script src="fx.js"></script><script src="app.js"></script>
 </body>
 </html>
