@@ -4,11 +4,27 @@ A voice keyboard for Bhojpuri and Awadhi. When one word could reverse your messa
 
 ![ArthBhed home page](screens/home.png)
 
+**Live site:** https://ayanasarkar.github.io/arthbhed/  
+**Voice chat:** https://ayanasarkar.github.io/arthbhed/demo.html
+
 This repository is the web prototype and its sound check. The Android keyboard is not built yet.
 
 ## Why
 
 जिन means "don't" in Bhojpuri. In Hindi it means "who". A keyboard trained on Hindi can turn "don't stop my pension" into "stop my pension".
+
+## The voice chat
+
+![The voice chat asks which meaning you meant](screens/app-laptop.png)
+
+Pick a chat, tap the mic and hear someone speak. The app compares both meanings, then types the message or asks with two pictures. You can hear it, change it or send it.
+
+- **Pension and Ration card** run the real sound check on recordings. Each tap plays the next person, and the ration chat includes one recording it gets wrong, so you can see how a mistake looks.
+- **Form and Date** are scripted, and the screen says so.
+
+## Install it
+
+Open the live site and press **Install app**. It gets its own icon, opens full screen and works offline (under 2 MB). On iPhone, use Share, then Add to Home Screen. This installs the demo, not the keyboard.
 
 ## Run it
 
@@ -35,9 +51,12 @@ Open http://localhost:8000. Opening `index.html` by double-clicking does not wor
 | `main.go` | Web server and API in Go |
 | `check/` | The sound check in Go, with tests and 16 reference recordings |
 | `ear.js` | The same check for the browser |
-| `app.js` | The demo: scenes, live check, 96-recording chart |
+| `demo.html`, `demo.css`, `demo.js` | The full-screen voice chat |
+| `app.js` | The home page: sound check screen and 96-recording chart |
+| `core.js` | Shared stories, sounds and check |
+| `manifest.webmanifest`, `sw.js`, `install.js`, `icons/` | Installing and offline use |
 | `fx.js` | Everything drawn with moving dots |
-| `index.html`, `style.css` | The page, light and dark |
+| `index.html`, `style.css` | The home page, light and dark |
 | `results.json` | A saved run of all 96 recordings |
 | `audio/`, `live/` | Spoken lines and test recordings |
 
@@ -79,7 +98,8 @@ go run . -table      # check the built-in recordings and print a table
 ## What works and what does not
 
 - **Works:** the check on all 32 recordings at three noise levels, the chart and cut-off slider, and not asking again after the same answer twice.
-- **Scripted:** the four guided scenes and every office reply. The mistake under "Ordinary typing" is an example, not a test of any real app.
+- **Works:** the voice chat, installing it and using it offline.
+- **Scripted:** the four guided scenes, the Form and Date chats, and every office reply. The mistake under "Ordinary typing" is an example, not a test of any real app.
 - **Not built:** listening to your own voice, speech to text, and the Android keyboard.
 
 ## Known limits
