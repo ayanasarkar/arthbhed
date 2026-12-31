@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <title>ArthBhed live demo</title>
-<meta name="claude:search" content="Product page and working web prototype of ArthBhed, a voice keyboard for Bhojpuri and Awadhi. A sound check screen with a phone in front: pick one of 32 recordings or 4 guided scenes, hear the person speak, and the app either types or asks which of two opposite meanings they meant using two picture cards. Also background noise levels, a chart of 96 test recordings with a cut-off slider and live re-run, how it works, and what is built or scripted. White design with a dark mode, pink and blue dots that move like sound. Also: SaaS landing page, dialect voice typing, particle animation.">
+<meta name="claude:search" content="Product page and web prototype of ArthBhed, a voice keyboard for Bhojpuri and Awadhi. Try the demo opens a full-screen voice chat; Install adds it to a phone. The page has a sound check screen with 32 recordings, 4 guided scenes and noise levels, a chart of 96 tests with a cut-off slider, how it works, and what is built or scripted. White design with a dark mode, pink and blue dots that move like sound. Also: SaaS landing page, dialect voice typing, particle animation.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="install.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="ArthBhed">
 </head>
 <body>
-<nav><div class="w"><span class="mark" role="img" aria-label="ArthBhed">अर्थभेद</span><a href="#demo" data-to="demo">Demo</a><a href="#how" data-to="how">How it works</a><a href="#results" data-to="results">Results</a><span class="r"><a href="https://github.com/ayanasarkar/arthbhed" target="_blank" rel="noopener">GitHub</a><button id="theme" aria-label="Dark mode" aria-pressed="false"></button><button class="b s" data-try>Try the demo</button></span></div></nav>
+<nav><div class="w"><span class="mark" role="img" aria-label="ArthBhed">अर्थभेद</span><a href="demo.html" data-demo>Demo</a><a href="#check" data-to="check">Sound check</a><a href="#how" data-to="how">How it works</a><a href="#results" data-to="results">Results</a><span class="r"><a href="https://github.com/ayanasarkar/arthbhed" target="_blank" rel="noopener">GitHub</a><button id="theme" aria-label="Dark mode" aria-pressed="false"></button><button class="b s o" data-install><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>Install app</button></span></div></nav>
 
 <header class="hero"><canvas class="air" id="air" aria-hidden="true"></canvas><div class="w">
-<div class="txt"><h1>The keyboard that asks before it gets you wrong</h1><p class="lead">ArthBhed is a voice keyboard for Bhojpuri and Awadhi. When one word could reverse your message, it plays both meanings and lets you pick.</p><div class="row"><button class="b" data-try>Try the demo</button><a class="b o" href="#results" data-to="results">See the results</a></div></div>
+<div class="txt"><h1>The keyboard that asks before it gets you wrong</h1><p class="lead">ArthBhed is a voice keyboard for Bhojpuri and Awadhi. When one word could reverse your message, it plays both meanings and lets you pick.</p><div class="row"><a class="b" href="demo.html" data-demo>Try the demo</a><button class="b o" data-install><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>Install app</button></div></div>
 <canvas id="wave" role="img" aria-label="One voice, drawn as a wave of dots, splits into two opposite meanings."></canvas>
 <div class="end" id="e0" style="--c:var(--rose)"><b lang="bho">हमार पेंशन जिन बंद करीं</b><i></i>Don’t stop my pension</div><div class="end" id="e1" style="--c:var(--blue)"><b lang="bho">हमार पेंशन बंद करीं</b><i></i>Stop my pension</div>
 
-<div class="app" id="demo">
+<div class="app" id="check">
 <div class="bar"><span class="g" aria-hidden="true">अ</span><b>Sound check</b><em id="crumb"></em><div class="seg" id="noise" role="group" aria-label="Background noise"></div></div>
 <div class="list" id="list"></div>
 <div class="det"><button id="play"></button><h3 id="dS"></h3><p id="dM"></p><canvas id="dW" aria-hidden="true"></canvas><div class="ax" id="dX"></div>
@@ -48,6 +54,6 @@
 
 <section class="sec"><div class="w"><h2>What works today</h2><table class="tb" id="tb"></table><p class="sub">All voices are computer-made Hindi voices from one voice maker, reading Bhojpuri and Awadhi. The cut-off was chosen on these same recordings. Real people will be harder, and native speakers still need to check the lines.</p></div></section>
 <footer><div class="w"><span>Built for Hack Uttar Pradesh 2026</span><span>Motion parts from Magic UI, found on 21st.dev. Voices by Kokoro. Icons by Lucide.</span></div></footer>
-<script src="ear.js"></script><script src="fx.js"></script><script src="app.js"></script>
+<script src="ear.js"></script><script src="fx.js"></script><script src="core.js"></script><script src="install.js"></script><script src="app.js"></script>
 </body>
 </html>

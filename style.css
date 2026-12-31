@@ -13,7 +13,7 @@ html{color-scheme:light}html:has(.dark){color-scheme:dark}canvas{display:block}
 .b.o{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}.b.s{height:36px;font-size:14.5px;padding:0 14px;border-radius:9px}
 /* nav */
 nav a:hover{color:var(--ink)}#theme{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:var(--mid);margin:0 -8px}#theme:hover{background:var(--sub)}
-.b:not(.o):hover{opacity:.88}.b.o:hover{background:var(--sub)}
+.b:not(.o):hover{opacity:.88}.b.o:hover{background:var(--sub)}.b svg{margin:0 8px 0 -3px}.over{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;background:#F4F6F5}
 nav{border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;position:relative;z-index:3;background:var(--bg)}
 nav .w{display:flex;align-items:center;gap:32px;font-size:15px;color:var(--mid);font-weight:500}
 .mark{font-size:25px;font-weight:680;color:var(--ink);line-height:1;padding-top:5px;margin-right:14px}

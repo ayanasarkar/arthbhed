@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ArthBhed voice chat</title>
+<meta name="claude:search" content="Full-screen voice chat demo of ArthBhed for Bhojpuri and Awadhi. Pick a chat, tap the mic and hear a person speak. The app compares two opposite meanings, then types the message or asks with two picture cards, and sends it with the original voice. White and pale grey, pink and blue dots.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="install.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="ArthBhed">
+</head>
+<body data-view="list">
+<main class="v">
+<header class="top"><button id="back"></button><div class="who"><span class="av" id="av"></span><div><b id="office"></b><small>ऑनलाइन</small></div></div>
+<nav class="tabs" id="tabs" aria-label="Chats"></nav>
+<div class="rgt"><button class="sw" id="en" role="switch" aria-checked="true">English<i></i></button><button class="ib" data-install></button></div></header>
+<section class="list" id="list"><button class="home" id="home"></button><h1>Choose a chat</h1><p>Then tap the mic to hear someone speak.</p><div id="chats"></div>
+<div class="card" data-install-box><img src="icons/icon-192.png" alt="" width="50" height="50"><div><b>Install ArthBhed</b>Opens like an app, works offline</div><button data-install>Install</button></div></section>
+<div class="ms" id="ms"></div>
+<section class="pn" id="pn" data-step="idle" aria-label="Voice"><div class="in" id="in"></div></section>
+<p id="say" class="hush" aria-live="polite"></p>
+<canvas id="fx" aria-hidden="true"></canvas>
+</main>
+<script src="ear.js"></script><script src="fx.js"></script><script src="core.js"></script><script src="install.js"></script><script src="demo.js"></script>
+</body>
+</html>

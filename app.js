@@ -1,57 +1,4 @@
 {
-const $=i=>document.getElementById(i),INK='#121815',HALDI='#FFCB45',GO=document.documentElement.hasAttribute('data-go');
-const ic=(p,s=18,w=2)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const MIC='<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',UP='<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',PLAY='<path d="M7 4v16l13-8z" fill="currentColor"/>',OK='<path d="M20 6 9 17l-5-5"/>',ASK='<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',NO='<path d="M18 6 6 18M6 6l12 12"/>',VOL='<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/>',UNDO='<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',BACK='<path d="m15 18-6-6 6-6"/>';
-const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/>',MOON='<path d="M20.99 12.49a9 9 0 1 1-9.48-9.48 7 7 0 0 0 9.48 9.48"/>';
-/* pictures: the same scene in two states, so nobody has to read */
-const coin=(x,y,m=1)=>`<circle cx="${x}" cy="${y}" r="12.5" fill="${HALDI}" stroke="${INK}" stroke-width="3"/>${m?`<text x="${x}" y="${y+5.2}" font-size="15" font-weight="700" text-anchor="middle" fill="${INK}">₹</text>`:''}`;
-const pot=`<path d="M84 160h50v7c12 5 21 14 21 25 0 14-12 22-46 22s-46-8-46-22c0-11 9-20 21-25z" fill="#C8862B" stroke="${INK}" stroke-width="3"/><rect x="78" y="152" width="62" height="11" rx="5.5" fill="#C8862B" stroke="${INK}" stroke-width="3"/>`;
-const tap=o=>`<svg viewBox="0 0 176 222"><g fill="${INK}"><rect x="2" y="32" width="11" height="40" rx="4"/><rect x="10" y="42" width="60" height="20"/><rect x="50" y="36" width="38" height="32" rx="8"/><rect x="63" y="20" width="12" height="20"/>${o?'<rect x="45" y="14" width="48" height="12" rx="6"/>':'<rect x="63" y="2" width="12" height="28" rx="6"/>'}<path d="M80 42h17c14 0 25 11 25 25v13H98V69c0-4-3-7-7-7H80z"/><rect x="93" y="77" width="34" height="10" rx="5"/></g>${o?coin(110,103)+coin(94,150,0)+coin(126,150,0)+coin(110,135)+pot:`<g transform="rotate(180 109 182)">${pot}</g>`}</svg>`;
-const half=(x)=>`<rect x="${x}" y="22" width="112" height="78" rx="9" fill="#fff" stroke="${INK}" stroke-width="3.5"/><rect x="${x+13}" y="37" width="27" height="31" rx="4" fill="${INK}"/><path d="M${x+52} 42h44M${x+52} 55h44M${x+52} 68h28M${x+13} 84h83" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
-const ration=cut=>cut?`<svg viewBox="0 0 160 132"><defs><clipPath id="l"><path d="M0 0h84L70 132H0z"/></clipPath><clipPath id="r"><path d="M88 0h72v132H74z"/></clipPath></defs><g clip-path="url(#l)" transform="rotate(-7 60 80)">${half(22)}</g><g clip-path="url(#r)" transform="translate(9 3) rotate(7 100 80)">${half(22)}</g><g fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"><path d="M72 104 90 40M92 104 76 40"/><circle cx="66" cy="115" r="9.5"/><circle cx="98" cy="115" r="9.5"/></g></svg>`
-:`<svg viewBox="0 0 160 132">${half(10)}<path d="M80 98c4-22 18-30 32-30s28 8 32 30z" fill="#fff" stroke="${INK}" stroke-width="3.5"/><path d="M98 86h1M110 78h1M122 87h1M109 90h1M131 92h1" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/><path d="M72 97h80c0 20-14 32-40 32S72 117 72 97z" fill="#C8862B" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
-const who=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke="${INK}" stroke-width="${3.5/s}"><path d="M-34 74c0-26 14-39 34-39s34 13 34 39z" fill="${f}" stroke-linejoin="round"/><circle cx="0" cy="14" r="19" fill="${f}"/></g>`;
-const people=n=>`<svg viewBox="0 0 170 132">${n>1?who(42,36,.98,'#fff')+who(128,36,.98,'#fff'):''}${who(85,22,1.32,INK)}</svg>`;
-
-const S={
-a:{tab:'Pension',lang:'Bhojpuri',chip:'भोजपुरी',office:'पेंशन दफ़्तर',av:'पे',hello:'नमस्ते, पेंशन के बारे में बताइए।',words:['हमार','पेंशन','जिन','बंद','करीं'],risk:2,drop:1,q:'मतलब का बा?',qk:'a-q',right:1,
- cards:[{t:'पेंशन बंद<br>कर दीं',pic:tap(0),out:['मेरी पेंशन बंद ','कर दें','।'],reply:'ठीक है, आपकी पेंशन बंद कर दी जाएगी।'},{t:'पेंशन चालू<br>रहे',pic:tap(1),out:['मेरी पेंशन बंद ','न','\u00a0करें।'],reply:'ठीक है, आपकी पेंशन चालू रहेगी।'}],plain:0,
- cap:{idle:'Turn your sound on, then tap the mic to hear a pensioner speak Bhojpuri.',said:'He says: “Don’t stop my pension.”',ask:'जिन means “don’t” in Bhojpuri, but not in Hindi. So the app asks: stop it, or keep it coming? Tap a picture, or tap the mic to hear him answer.',pick:['That is the other meaning: “Please stop my pension.” Tap Change, or send it to see what happens.','Now it says: “Please don’t stop my pension.” Press send.'],plain:'The “don’t” is lost. The message says: “Please stop my pension.” Press send.',end:['The office replies: “Your pension will be stopped.”','The office replies: “Your pension will continue.”'],badend:'The office agrees to stop his pension, because one word was lost.'}},
-b:{tab:'Ration',lang:'Awadhi',chip:'अवधी',office:'राशन दफ़्तर',av:'रा',hello:'नमस्ते, राशन कार्ड के बारे में बताइए।',words:['हमार','राशन','कार्ड','जिनि','काटेउ'],risk:3,drop:1,q:'मतलब का अहै?',qk:'b-q',right:1,
- cards:[{t:'राशन कार्ड<br>काटि दियौ',pic:ration(1),out:['मेरा राशन कार्ड ','काट दें','।'],reply:'ठीक है, आपका राशन कार्ड काट दिया जाएगा।'},{t:'राशन कार्ड<br>चलत रहै',pic:ration(0),out:['मेरा राशन कार्ड ','न','\u00a0काटें।'],reply:'ठीक है, आपका राशन कार्ड चलता रहेगा।'}],plain:0,
- cap:{idle:'Tap the mic to hear a woman speak Awadhi.',said:'She says: “Don’t cancel my ration card.”',ask:'जिनि means “don’t” in Awadhi. The app asks: cancel the card, or keep it running? Tap a picture, or tap the mic to hear her answer.',pick:['That is the other meaning: “Please cancel my ration card.” Tap Change, or send it to see what happens.','Now it says: “Please don’t cancel my ration card.” Press send.'],plain:'The “don’t” is lost. The message says: “Please cancel my ration card.” Press send.',end:['The office replies: “Your ration card will be cancelled.”','The office replies: “Your ration card stays active.”'],badend:'The office agrees to cancel her ration card, because one word was lost.'}},
-c:{tab:'Form',lang:'Bhojpuri',chip:'भोजपुरी',office:'पंचायत दफ़्तर',av:'पं',hello:'नमस्ते, फ़ॉर्म किसने भरा है?',words:['हम','फारम','भर','देले','बानी'],risk:0,q:'मतलब का बा?',qk:'a-q',right:0,
- cards:[{t:'हम<br>अकेले',pic:people(1),out:['','मैंने','\u00a0फ़ॉर्म भर दिया है।'],reply:'ठीक है, सिर्फ़ आपका फ़ॉर्म दर्ज हुआ।'},{t:'हम सब<br>लोग',pic:people(3),out:['','हम सबने','\u00a0फ़ॉर्म भर दिया है।'],reply:'ठीक है, पूरे परिवार का फ़ॉर्म दर्ज हुआ।'}],plain:1,
- cap:{idle:'Tap the mic to hear a man speak Bhojpuri.',said:'He says: “I have filled in the form.”',ask:'हम usually means “I” in Bhojpuri, but “we” in Hindi. The app asks: only you, or all of you? Tap a picture, or tap the mic to hear him answer.',pick:['Now it says: “I have filled in the form.” Press send.','That is the other meaning: “We have all filled in the form.” Tap Change, or send it to see what happens.'],plain:'“I” has become “we”. The message says: “We have all filled in the form.” Press send.',end:['The office replies: “Only your form is recorded.”','The office replies: “The whole family’s form is recorded.”'],badend:'The office records the whole family, but only he filled in the form.'}},
-d:{tab:'Date',lang:'Bhojpuri',chip:'भोजपुरी',office:'पेंशन दफ़्तर',av:'पे',hello:'नमस्ते, क्या जानना है?',words:['हमरा','पेंशन','के','तारीख','बताईं'],risk:-1,right:0,plain:0,
- cards:[{out:['मेरी पेंशन की तारीख़ बताइए।','',''],reply:'आपकी पेंशन पाँच तारीख़ को आएगी।'}],
- cap:{idle:'Tap the mic to hear a woman speak Bhojpuri.',said:'She says: “Tell me my pension date.”',pick:['No risky word here, so the app stays quiet and types: “Please tell me my pension date.” Press send.'],plain:'This one is safe either way: “Please tell me my pension date.” Press send.',end:['The office replies: “Your pension comes on the 5th.”'],badend:'The office replies: “Your pension comes on the 5th.”'}}};
-
-
-/* both readings of each story, and what they mean */
-const TWO={a:[['हमार पेंशन जिन बंद करीं','Don’t stop'],['हमार पेंशन बंद करीं','Stop']],b:[['हमार राशन कार्ड जिनि काटेउ','Don’t cancel'],['हमार राशन कार्ड काटेउ','Cancel']],c:[['हम सब लोग','All of us'],['हम अकेले','Only me']],d:[['हमरा पेंशन के तारीख बताईं','Tell me the date']]};
-const MEAN={a:['Stop my pension','Don’t stop my pension'],b:['Cancel my ration card','Don’t cancel my ration card'],c:'I have filled in the form',d:'Tell me my pension date'};
-
-/* sound */
-let ctx,cur,run=0;const raw={},buf={};
-const wake=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(A)ctx=new A()}ctx?.resume?.()};
-const wait=ms=>new Promise(r=>setTimeout(r,ms)),hush=()=>{try{cur?.stop()}catch{}cur=null};
-const file=k=>raw[k]??=fetch(`audio/${k}.mp3`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
-async function play(k,onStart){hush();const me=run;let b=typeof k==='string'?buf[k]:k;if(!b&&ctx&&typeof k==='string'){const a=await file(k);if(a)try{b=buf[k]=await ctx.decodeAudioData(a.slice(0))}catch{}}if(me!==run)return;
- const d=b?b.duration:2.4;if(b){const n=ctx.createBufferSource();n.buffer=b;n.connect(ctx.destination);n.start();cur=n}onStart?.(d,b);await wait(d*1000)}
-function curve(x,rate,step=.05){const w=rate*step|0,e=[];let m=1e-6;for(let i=0;i<x.length;i+=w){let s=0;const n=Math.min(i+w,x.length);for(let j=i;j<n;j++)s+=x[j]*x[j];const v=Math.sqrt(s/w);e.push(v);m=Math.max(m,v)}return e.map(v=>v/m)}
-const loud=b=>{if(!b)return t=>t<0?0:.35+.3*Math.sin(t*19)*Math.sin(t*7);const e=curve(b.getChannelData(0),b.sampleRate);return t=>t<0?0:e[t/.05|0]||0};
-
-/* the check. Each voice is compared with the other three saying both sentences */
-const NOISE=[['Quiet',null],['Street',12],['Very loud',0]],clip={};let CUT=.006;
-const dec=n=>clip[n]??=(async()=>{const a=await(await fetch(`live/${n}.mp3`)).arrayBuffer(),O=window.OfflineAudioContext||window.webkitOfflineAudioContext,b=await new O(1,1,16000).decodeAudioData(a);let x=b.getChannelData(0).slice(),p=0;for(const v of x)p=Math.max(p,Math.abs(v));let i=0,j=x.length-1;while(Math.abs(x[i])<p*.02)i++;while(Math.abs(x[j])<p*.02)j--;return x.slice(i,j)})();
-const mix=(x,n)=>n===null?x:hiss(x,n,Math.random);
-const refs=(s,v,n)=>Promise.all([0,1,2,3].filter(u=>u!==v).map(async u=>({w:feat(mix(await dec(`${s}${u}1r`),n)),o:feat(mix(await dec(`${s}${u}0r`),n))})));
-function inBrowser(x,R){const t=performance.now(),f=feat(x);let a=0,b=0,l=0;for(const r of R){const p=warp(f,r.w),q=warp(f,r.o);a+=p/R.length;b+=q/R.length;l+=(q-p)/(p+q)/R.length}return{lean:l,with:a,without:b,ms:performance.now()-t}}
-/* started with `go run .`, the page sends its checks to Go instead */
-async function inGo(x,s,v,n){let p=1;for(const z of x)p=Math.max(p,Math.abs(z));const i=Int16Array.from(x,z=>Math.round(z/p*32767)),r=await fetch(`api/check?say=${s}&voice=${v}${n===null?'':'&noise='+n}`,{method:'POST',body:i.buffer});if(!r.ok)throw Error(await r.text());return{...await r.json(),go:1}}
-async function score(x,s,v,n,R){if(GO)try{return await inGo(x,s,v,n)}catch{}return inBrowser(x,R||await refs(s,v,n))}
-
 /* what is on screen */
 let D=[],id='',X=null,n=0,mode='arth',step='idle',pick=null,shown=0,seen=0,geo=null;const mem={},ph=$('phone'),plain=()=>mode==='plain';
 const rec=i=>({k:i<16?'a':'b',v:(i%16)/4|0,y:i%4<2?1:0,sp:i%2?'f':'s'});
@@ -116,7 +63,9 @@ $('send').onclick=()=>{wake();send()};$('play').onclick=()=>{wake();step==='list
 $('mic').onclick=async()=>{wake();if(step==='ask'){const me=++run,s=X;[...$('cards').children].forEach(c=>c.classList.remove('on'));await play(s.live&&!s.y?`${s.k}-1`:`${s.k}-ans`);if(me===run)answer(s.right)}else if(step==='listen')select(id);else listen()};
 const goTo=e=>e.scrollIntoView({behavior:FX.still()?'auto':'smooth',block:'start'});
 document.querySelectorAll('[data-to]').forEach(a=>a.onclick=e=>{e.preventDefault();goTo($(a.dataset.to))});
-document.querySelectorAll('[data-try]').forEach(b=>b.onclick=async()=>{wake();goTo($('demo'));await wait(650);listen()});
+/* the voice chat is its own page; inside a frame that cannot change page, open it on top instead */
+document.querySelectorAll('[data-demo]').forEach(a=>a.onclick=e=>{if(self===top)return;e.preventDefault();const f=document.createElement('iframe');f.className='over';f.src='demo.html';f.title='ArthBhed voice chat';f.allow='autoplay';document.body.append(f);f.focus();run++;hush()});
+addEventListener('message',e=>{const f=document.querySelector('.over');if(f&&e.source===f.contentWindow&&e.data==='close')f.remove()});
 const dark=v=>{document.body.classList.toggle('dark',v);$('theme').setAttribute('aria-pressed',v);$('theme').innerHTML=ic(v?SUN:MOON,19);FX.theme();mini.redraw()};
 $('theme').onclick=()=>{const v=!document.body.classList.contains('dark');dark(v);try{localStorage.setItem('arthbhed-dark',v?1:'')}catch{}};
 
@@ -142,7 +91,7 @@ const mini=FX.stage($('f3'),({c:g,w,h})=>{const C=FX.C,y=h/2,X=v=>w/2+v*w*.46;g.
 (async()=>{D=await(await fetch('results.json')).json();await Promise.race([Promise.all(['600 30px Dev','580 40px Sans'].map(f=>document.fonts.load(f,'हमA'))),wait(2500)]);
  let v=false;try{v=!!localStorage.getItem('arthbhed-dark')}catch{}dark(v);
  $('screens').innerHTML=[['idle','Tap to speak'],['listen','It writes as you talk'],['ask','It asks when a word is risky'],['ready','You see the safe sentence'],['sent','Your voice goes with it']].map(([s,t])=>`<figure><div class="bx">${phone(s)}</div><figcaption>${t}</figcaption></figure>`).join('');dress($('screens'));
- $('tb').innerHTML=[['Sound check on 96 recordings','Works','--ink'],['Stops asking after the same answer twice','Works','--ink'],['The four guided scenes and every office reply','Scripted','--dim'],['The mistake in “Ordinary typing”','An example','--dim'],['Listening to your own voice','Not built yet','--line2'],['Android keyboard','Not built yet','--line2'],['Tests with native speakers','Not done yet','--line2']].map(([a,b,k])=>`<tr><td>${a}</td><td><i style="--c:var(${k})"></i>${b}</td></tr>`).join('');
+ $('tb').innerHTML=[['Sound check on 96 recordings','Works','--ink'],['Stops asking after the same answer twice','Works','--ink'],['Voice chat, installing it and using it offline','Works','--ink'],['Guided scenes, the Form and Date chats, and every office reply','Scripted','--dim'],['The mistake in “Ordinary typing”','An example','--dim'],['Listening to your own voice','Not built yet','--line2'],['Android keyboard','Not built yet','--line2'],['Tests with native speakers','Not done yet','--line2']].map(([a,b,k])=>`<tr><td>${a}</td><td><i style="--c:var(${k})"></i>${b}</td></tr>`).join('');
  FX.strip($('f1'),D[8].env,'rose',6.5);FX.air($('air'));FX.wave($('wave'),D[4].env);select(innerWidth<860?'a':8,true);
  CH=D.map((r,i)=>({i,n:r.n,y1:r.y,lean:r.lean,say:d=>`<b lang="bho">${TWO[r.s][r.y?0:1][0]}</b>Voice ${r.v+1}, ${NOISE[r.n][0].toLowerCase()}. ${TAG[verdict(d.lean,r.y)][1]}${verdict(d.lean,r.y)===1?' first':verdict(d.lean,r.y)?'':' correctly'}.`}));chart.set(CH);count();
  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;const s=shown;lay();shown=s;paint()}});document.body.dataset.ready=1})();

@@ -89,4 +89,4 @@ function dust(cv,el){let P=[],step='idle',mode='arth',risk=null,lv=null,front=0,
 /* ---------- Number Ticker, after Magic UI ---------- */
 const run=new WeakMap();
 function tick(el,to){let o=run.get(el);if(!o)run.set(el,o={v:+el.textContent||0,raf:0});o.to=to;if(still()){o.v=to;el.textContent=to;return}if(o.raf)return;let last=performance.now();const f=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;o.v+=(o.to-o.v)*(1-Math.exp(-9*dt));if(Math.abs(o.to-o.v)<.05)o.v=o.to;el.textContent=Math.round(o.v);o.raf=o.v===o.to?0:requestAnimationFrame(f)};o.raf=requestAnimationFrame(f)}
-return{C,theme,stage,dot,strip,wave,air,swarm,dust,tick,still}})();
+return{C,theme,stage,dot,strip,wave,air,swarm,dust,tick,still,ink}})();
