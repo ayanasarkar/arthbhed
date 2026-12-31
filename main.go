@@ -23,7 +23,7 @@ import (
 	"github.com/ayanasarkar/arthbhed/check"
 )
 
-//go:embed index.html style.css app.js fx.js ear.js results.json audio live fonts
+//go:embed *.html *.css *.js results.json manifest.webmanifest audio live fonts icons screens
 var site embed.FS
 
 const maxBody = 1 << 20 // about 30 seconds of sound
@@ -50,14 +50,18 @@ func main() {
 
 func routes() http.Handler {
 	// Windows can report the wrong type for these, so name them here.
-	for ext, t := range map[string]string{".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".mp3": "audio/mpeg", ".woff2": "font/woff2"} {
+	for ext, t := range map[string]string{".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".webmanifest": "application/manifest+json", ".mp3": "audio/mpeg", ".woff2": "font/woff2"} {
 		_ = mime.AddExtensionType(ext, t)
 	}
 	mux := http.NewServeMux()
 	files := http.FileServer(http.FS(site))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/" {
-			page(w)
+		switch r.URL.Path {
+		case "/":
+			page(w, "index.html")
+			return
+		case "/demo.html":
+			page(w, "demo.html")
 			return
 		}
 		files.ServeHTTP(w, r)
@@ -67,8 +71,8 @@ func routes() http.Handler {
 }
 
 // page marks the HTML so the browser knows it can send its checks to Go.
-func page(w http.ResponseWriter) {
-	b, err := site.ReadFile("index.html")
+func page(w http.ResponseWriter, name string) {
+	b, err := site.ReadFile(name)
 	if err != nil {
 		http.Error(w, "page missing", http.StatusInternalServerError)
 		return

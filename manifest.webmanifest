@@ -1,0 +1,22 @@
+{
+  "id": "arthbhed",
+  "name": "ArthBhed",
+  "short_name": "ArthBhed",
+  "description": "A voice chat for Bhojpuri and Awadhi that asks before one word reverses your message.",
+  "lang": "en",
+  "start_url": "demo.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["utilities", "communication"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "screens/app-phone.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "It asks which meaning you meant" },
+    { "src": "screens/app-laptop.png", "sizes": "1600x1000", "type": "image/png", "form_factor": "wide", "label": "Listening to a sentence" }
+  ]
+}
